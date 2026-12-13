@@ -44,3 +44,22 @@
 @media(max-width:720px){.experience-timeline{margin-top:30px}.timeline-step{grid-template-columns:24px minmax(0,1fr);column-gap:16px;row-gap:15px;padding-bottom:32px}.timeline-period{grid-column:2;text-align:left;padding-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.timeline-period p{margin:0;font-size:.85rem}.current-role{font-size:.75rem;padding:3px 9px}.timeline-node{grid-column:1;grid-row:1}.timeline-node::before{left:4px;top:6px;width:14px;height:14px}.timeline-body{grid-column:2;padding:22px 20px}.timeline-body h3{font-size:1.3rem}.timeline-body ul{font-size:.9rem}.timeline-step:not(:last-child)::before,.timeline-step:not(:last-child)::after{left:10px;top:13px;bottom:-13px}}
 @media(prefers-reduced-motion:reduce){.timeline-step.will-reveal:not(.is-visible) .timeline-body{opacity:1;transform:none}.timeline-step.will-reveal:not(.is-visible)::after{transform:scaleY(1)}}
 @media print{.timeline-step.will-reveal:not(.is-visible) .timeline-body{opacity:1;transform:none}.timeline-step{break-inside:avoid}.timeline-body{background:white}}
+
+/* Charcoal / emerald preview */
+@media screen {
+:root{color-scheme:dark;--ink:#edf5f1;--muted:#b0c2ba;--accent:#65e3b0;--mint:#8bf1c7;--paper:#111816;--soft:#192420;--line:#34483e}
+body{background:var(--paper)}
+.site-header{background:#111816ee}.monogram{background:#234b3b;color:#f2fff8}.nav-cv{border-color:#527967}
+.button{background:#75e3b3;color:#10251c;border-color:#75e3b3}.button:hover{background:#a0f5d0}.button.secondary{background:transparent;color:var(--ink);border-color:#527967}.button.secondary:hover{background:var(--soft)}
+.tags li{color:#b8ead2;background:#20352b;border-color:#365847}.filters button[aria-pressed=true]{background:#75e3b3;color:#10251c;border-color:#75e3b3}
+.hero{gap:65px;min-height: min(690px,80vh)}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem)}.hero-role{color:var(--accent)}
+.insight-art,.research-visual{background:radial-gradient(ellipse at 75% 25%,#214b39,#14251e 65%);border:1px solid #365847;box-shadow:0 24px 70px #0004}
+.insight-art-label,.visual-top,.visual-bottom,.visual-caption p,.insight-art>p{color:#c6e2d3}.insight-grid{stroke:#9edcba22}.insight-line{stroke:#75e3b3}.insight-dot{fill:#8bf1c7}.insight-ring{stroke:#8bf1c7}.contours i{border-color:#78d5a94a}
+.experience-section{background:#151f1b}.timeline-body{background:#1b2822}.current-role{background:#234b3b;color:#b8f4d5;border-color:#416d57}.timeline-step:not(:last-child)::after{background:#65e3b0}.timeline-node::before,.timeline-step:first-child .timeline-node::before{border-color:#65e3b0}.timeline-step:first-child .timeline-node::before,.timeline-step.is-visible .timeline-node::before{background:#65e3b0}
+.project-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#192420;padding-bottom:24px}.project-copy{padding:24px}.project-image{background:#dce5df;border-radius:0}.site-footer{background:#0c1210;color:var(--ink)}.footer-top p:not(.eyebrow),.footer-bottom{color:var(--muted)}.footer-links a{border-color:#527967}
+a:focus-visible,button:focus-visible{outline-color:#8bf1c7}.skip{background:#75e3b3;color:#10251c}
+.data-journey{padding:30px 0 70px}.journey-track{height:190vh;position:relative}.journey-panel{position:sticky;top:105px;display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:40px;min-height:420px;padding:40px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 75% 40%,#203d30,#141e19 70%)}.journey-panel h2{font-size:clamp(1.8rem,3vw,2.7rem)}.journey-panel p:not(.eyebrow){color:var(--muted)}.journey-panel svg{width:100%;height:auto}.journey-panel .journey-caption{font-size:.8rem}.journey-progress{height:3px;background:#34483e;border-radius:3px;overflow:hidden}.journey-progress i{display:block;height:100%;width:0;background:#65e3b0}.journey-stage{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.hero{min-height:0}.journey-track{height:145vh}.journey-panel{top:135px;grid-template-columns:1fr;gap:10px;padding:22px;min-height:0}.journey-panel svg{max-height:210px}.journey-panel h2{margin-bottom:12px}.journey-panel p{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.journey-track{height:auto}.journey-panel{position:static}}
+}
+@media print{:root{--paper:white;--ink:#111;--muted:#333;--line:#ddd}.data-journey{display:none}}
