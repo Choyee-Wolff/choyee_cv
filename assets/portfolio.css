@@ -63,3 +63,6 @@ a:focus-visible,button:focus-visible{outline-color:#8bf1c7}.skip{background:#75e
 @media(prefers-reduced-motion:reduce){.journey-track{height:auto}.journey-panel{position:static}}
 }
 @media print{:root{--paper:white;--ink:#111;--muted:#333;--line:#ddd}.data-journey{display:none}}
+
+/* Immersive homepage only */
+@media screen{.data-journey{width:100%;padding:0}.journey-track{height:290vh}.journey-panel{top:88px;min-height:calc(100vh - 88px);border:0;border-radius:0;padding:clamp(24px,6vw,100px);grid-template-columns:1fr 1.6fr;background:radial-gradient(ellipse at 70% 50%,#234b38,#111816 65%);overflow:hidden}.journey-panel svg{max-height:70vh;overflow:visible;filter:drop-shadow(0 0 8px #65e3b033)}.journey-panel h2{font-size:clamp(2.5rem,5vw,5rem)}.journey-panel .journey-caption{font-size:.75rem}.journey-panel .text-link{margin-top:20px}.project-card{transform:translateY(var(--entry,0px));opacity:var(--entry-opacity,1)}@media(max-width:720px){.journey-track{height:230vh}.journey-panel{top:115px;min-height:calc(100svh - 115px);grid-template-columns:1fr;align-content:center;padding:24px}.journey-panel svg{max-height:34vh}.journey-panel h2{font-size:2.5rem}}@media(prefers-reduced-motion:reduce){.journey-track{height:auto}.journey-panel{position:static;min-height:0}.project-card{transform:none;opacity:1}}}
