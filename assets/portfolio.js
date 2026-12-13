@@ -42,3 +42,18 @@ if (timelineSteps.length && !motionPreference.matches && 'IntersectionObserver' 
     }
   });
 }
+
+/* Reversible scroll-driven illustrative data journey; no external dependencies. */
+(() => {
+ const track=document.querySelector('.journey-track');
+ if(!track) return;
+ const panel=track.querySelector('.journey-panel'), svg=track.querySelector('svg'), title=track.querySelector('h2'), stage=track.querySelector('.journey-stage'), bar=track.querySelector('.journey-progress i');
+ const ns='http://www.w3.org/2000/svg', count=96;
+ const points=Array.from({length:count},(_,i)=>{const el=document.createElementNS(ns,'circle');el.setAttribute('r',i%7===0?'3':'2');el.setAttribute('fill',i%7===0?'#d1f8e5':'#65e3b0');svg.appendChild(el);return el;});
+ const labels=['Raw data.','Structured information.','Clear business insight.','Connected intelligence.'];
+ function pos(i,k){if(k===0)return [25+(i*71.37)%350,20+(i*43.21)%190];if(k===1)return [38+(i%12)*29,35+Math.floor(i/12)*23];if(k===2){const col=i%8,row=Math.floor(i/8),heights=[4,6,8,5,9,7,10,12];return [45+col*44+(row>=heights[col]?8:0),205-Math.min(row,heights[col]-1)*15];}const a=i*2.39996,r=25+(i%12)*6;return [200+Math.cos(a)*r*1.65,115+Math.sin(a)*r];}
+ let queued=false;
+ function draw(){queued=false;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const rect=track.getBoundingClientRect(),top=parseFloat(getComputedStyle(panel).top)||0;const p=reduced?2/3:Math.max(0,Math.min(1,(top-rect.top)/Math.max(1,track.offsetHeight-panel.offsetHeight)));const k=Math.min(2,Math.floor(p*3)),t=p*3-k,e=t*t*(3-2*t);points.forEach((el,i)=>{const a=pos(i,k),b=pos(i,k+1);el.setAttribute('cx',a[0]+(b[0]-a[0])*e);el.setAttribute('cy',a[1]+(b[1]-a[1])*e);});const s=Math.round(p*3);title.textContent=labels[s];stage.textContent='0'+(s+1)+' / 04';bar.style.width=(p*100)+'%';}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',schedule);draw();
+})();
