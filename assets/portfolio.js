@@ -57,3 +57,16 @@ if (timelineSteps.length && !motionPreference.matches && 'IntersectionObserver' 
  function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',schedule);draw();
 })();
+
+/* Additional spatial scene and scroll-linked project entrance. */
+(() => {
+ const track=document.querySelector('.journey-track');if(!track)return;
+ const panel=track.querySelector('.journey-panel'),svg=track.querySelector('svg');
+ const ns='http://www.w3.org/2000/svg';
+ const layer=document.createElementNS(ns,'g');svg.insertBefore(layer,svg.firstChild);
+ const buildings=[];
+ for(let i=0;i<18;i++){const x=35+(i%6)*55+Math.floor(i/6)*13,y=155+Math.floor(i/6)*23,h=22+(i*17%65),w=24,d=12;const g=document.createElementNS(ns,'g');g.innerHTML='<path d="M'+x+' '+y+'v-'+h+'h'+w+'v'+h+'Z" fill="#235a43" stroke="#65e3b0"/><path d="M'+x+' '+(y-h)+'l'+d+' -8h'+w+'l-'+d+' 8Z" fill="#80d9af"/><path d="M'+(x+w)+' '+y+'v-'+h+'l'+d+' -8v'+h+'Z" fill="#173e30" stroke="#65e3b0"/>';layer.appendChild(g);buildings.push(g);}
+ const cards=[...document.querySelectorAll('.project-card')];let pending=false;
+ function render(){pending=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const p=Math.max(0,Math.min(1,((parseFloat(getComputedStyle(panel).top)||0)-track.getBoundingClientRect().top)/Math.max(1,track.offsetHeight-panel.offsetHeight)));const city=reduced?0:Math.max(0,1-Math.abs(p-.72)/.16);layer.style.opacity=city;buildings.forEach((g,i)=>{g.setAttribute('transform','translate(0 '+((1-city)*(20+i%3*8))+')');});svg.querySelectorAll('circle').forEach(c=>c.style.opacity=1-city*.85);if(city>.6)panel.querySelector('h2').textContent='Location shapes value.';cards.forEach((c,i)=>{const q=reduced?1:Math.max(0,Math.min(1,(innerHeight-c.getBoundingClientRect().top+parseFloat(c.style.getPropertyValue('--entry')||0))/180));c.style.setProperty('--entry',((1-q)*35)+'px');c.style.setProperty('--entry-opacity',.65+.35*q);});}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(render);}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);render();
+})();
